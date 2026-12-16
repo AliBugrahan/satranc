@@ -1,0 +1,8 @@
+Taş görselleri: "cburnett" seti
+Çizen: Colin M.L. Burnett (https://en.wikipedia.org/wiki/User:Cburnett)
+Kaynak: https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+Lisans: GPLv2 veya sonrası (https://www.gnu.org/licenses/gpl-2.0.txt)
+
+Not: Bu görsellerle birlikte oyunu başkalarına dağıtırsan (yayınlarsan),
+GPL lisansının şartlarına uyman gerekir (kaynak kodu da açık paylaşmak gibi).
+Kendi bilgisayarında oynamak için hiçbir kısıtlama yoktur.
