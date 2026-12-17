@@ -43,8 +43,48 @@
 
   <title>Satranç 2.0</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; background: #302E2B; }
+    #yukleniyor {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 22px;
+      background: #302E2B; color: #F3D98B; z-index: 10;
+      font-family: Georgia, "Times New Roman", serif; transition: opacity .4s;
+    }
+    #yukleniyor h1 { margin: 0; font-size: 44px; letter-spacing: 1px; }
+    #yukleniyor p { margin: 0; color: #8E877C; font-family: sans-serif; font-size: 15px; }
+    #yukleniyor .donen {
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 4px solid #4A4540; border-top-color: #C9A24B;
+      animation: don 0.9s linear infinite;
+    }
+    @keyframes don { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
+  <!-- Flutter yüklenene kadar görünen açılış ekranı -->
+  <div id="yukleniyor">
+    <h1>Satranç 2.0</h1>
+    <div class="donen"></div>
+    <p>Yükleniyor…</p>
+  </div>
+  <script>
+    (function () {
+      function kaldir() {
+        var e = document.getElementById('yukleniyor');
+        if (!e) return;
+        e.style.opacity = '0';
+        setTimeout(function () { e.remove(); }, 450);
+      }
+      // Flutter ilk kareyi çizince açılış ekranı kalkar.
+      window.addEventListener('flutter-first-frame', kaldir);
+      // Bir sorun olursa ekran sonsuza kadar kalmasın.
+      setTimeout(function () {
+        var p = document.querySelector('#yukleniyor p');
+        if (p) p.textContent = 'Yüklenemedi. Sayfayı yenilemeyi dene.';
+      }, 30000);
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
